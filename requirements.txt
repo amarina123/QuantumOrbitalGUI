@@ -1,5 +1,5 @@
 PyQt6>=6.0
-numpy>=1.24,<2.0
+numpy>=2.0,<2.4
 typing_extensions>=4.12
 numba>=0.58
 scipy>=1.10
