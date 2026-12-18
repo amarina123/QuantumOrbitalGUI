@@ -179,12 +179,15 @@ The MZI/QD widget includes:
 
 ## Not Implemented
 
-- Gaussian boson sampling: the app propagates Gaussian covariance matrices but
-  does not compute Hafnians, sampling distributions, or photon-number-resolving
-  herald patterns.
-- GKP states: the heralded GKP source is a simulation-level finite-energy Wigner
-  model. It has not been validated against an experiment or an exact herald
-  calculation.
+- Gaussian boson sampling: the app computes exact photon-number-resolving and
+  threshold probabilities for the Gaussian output state using The Walrus
+  (Hafnian and Torontonian), up to a total-photon cutoff
+  (`gaussian_sampling_cutoff`), and uses them for herald conditioning and a shot
+  generator. It does not run a full-scale boson-sampling experiment, and it
+  makes no claim about computational advantage or hardware validation.
+- GKP states: the heralded GKP source is a simulation-level finite-energy model.
+  Its probability calculations are checked against analytic Gaussian cases in the
+  tests, not against an experiment.
 
 ## Important Files
 
@@ -245,9 +248,8 @@ Recent QD/MZI tests cover:
 - The multimode coupler mesh is a classical linear-optics simulation. It models
   unitary routing, squeezing covariance, Wigner diagnostics, and finite-energy
   GKP visualization, but it is not a physical quantum processor.
-- The heralded GKP source is a simulation-level finite-energy Wigner model. It
-  does not yet perform exact photon-number-resolving herald sampling.
-- GBS sampling is not implemented (see Not Implemented above).
+- Hafnian-based probabilities are computed up to a total-photon cutoff;
+  large-scale boson sampling is not run (see Not Implemented above).
 - Loss, fabrication imperfections, phase drift, mode mismatch, and calibrated
   modulator transfer functions are simplified.
 - In this fork the `Integrated directional couplers` circuit also keeps one

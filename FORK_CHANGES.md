@@ -61,8 +61,9 @@ unless noted.
 - The `Integrated directional couplers` circuit in this fork also keeps one
   channel per cavity when N >= 2 (`_circuit_mode_count`), so it does not
   reproduce the original's two-channel collection.
-- The heralded GKP source is a simulation-level model, and Gaussian boson
-  sampling is not implemented.
+- The heralded GKP source is a simulation-level model. Hafnian-based
+  probabilities are computed up to a photon cutoff; large-scale Gaussian boson
+  sampling is not run.
 
 ## Tests
 
