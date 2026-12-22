@@ -59,13 +59,13 @@ are in the code.
 
 ## Setup
 
-Create a virtual environment and install dependencies:
+Python 3.10 or newer is recommended (last verified from a fresh clone with
+Python 3.13). Create a virtual environment and install the dependencies:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
 python -m pip install -r requirements-dev.txt
 ```
 
@@ -75,9 +75,21 @@ On Windows PowerShell:
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
 python -m pip install -r requirements-dev.txt
 ```
+
+`requirements-dev.txt` installs everything in `requirements.txt` plus pytest.
+To run the app without the tests, install `requirements.txt` instead.
+
+No editable install is needed. The adapters and `tests/conftest.py` add
+`cavity_pr_opt_package/cavity_pr_opt` (which contains `shared_wave/` and
+`cavity_pr_opt/`) to `sys.path` at run time.
+
+On macOS you can instead double-click
+`Setup Mach-Zehnder Interferometer.command` once (it creates `.venv` and
+installs `requirements-dev.txt`), then double-click
+`Launch Mach-Zehnder Interferometer.command`. If macOS blocks a script,
+right-click it and choose Open.
 
 ## Run
 
@@ -225,7 +237,14 @@ python -m pytest -q tests/test_mach_zehnder_qd.py tests/test_hybrid_qd_source.py
 ```
 
 The `tests/test_gui_*` files and the widget tests start a Qt application and
-need a working display.
+need a working display, or run them headless:
+
+```bash
+QT_QPA_PLATFORM=offscreen python -m pytest -q tests/test_gui_*.py tests/test_mach_zehnder_qd_widget.py tests/test_math_panel_rendering.py tests/test_qd_cavity_selection.py
+```
+
+Headless runs print `QOpenGLWidget is not supported` warnings; these are
+expected without a display.
 
 Recent QD/MZI tests cover:
 

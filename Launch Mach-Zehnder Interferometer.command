@@ -6,7 +6,6 @@ cd "$ROOT"
 
 for PYTHON in \
     "$ROOT/.venv/bin/python" \
-    "/opt/anaconda3/envs/quantum/bin/python" \
     "$(command -v python3 2>/dev/null)"
 do
     if [[ -n "$PYTHON" && -x "$PYTHON" ]] && \

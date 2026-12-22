@@ -6,7 +6,7 @@ cd "$ROOT"
 
 python3 -m venv .venv
 "$ROOT/.venv/bin/python" -m pip install --upgrade pip
-"$ROOT/.venv/bin/python" -m pip install -r requirements.txt -r requirements-dev.txt
+"$ROOT/.venv/bin/python" -m pip install -r requirements-dev.txt
 
 echo
 echo "Setup complete. You can now launch the Mach-Zehnder Interferometer."

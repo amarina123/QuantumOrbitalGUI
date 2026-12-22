@@ -32,7 +32,7 @@ def test_matrix_parser_accepts_complex_rows_and_python_lists():
 def test_graph_presets_return_unitaries_and_valid_takagi_factors():
     for preset in ("Identity", "Fourier", "Path graph", "Ring graph", "Star graph", "Complete graph"):
         unitary, adjacency, _ = graph_preset(5, preset)
-        np.testing.assert_allclose(unitary.conj().T @ unitary, np.eye(5), atol=1e-12)
+        np.testing.assert_allclose(unitary.conj().T @ unitary, np.eye(5), atol=1e-12, rtol=0)
         if adjacency is not None:
             eigenvalues = np.linalg.eigvalsh(adjacency)
             reconstructed = unitary @ np.diag(np.abs(eigenvalues)) @ unitary.T

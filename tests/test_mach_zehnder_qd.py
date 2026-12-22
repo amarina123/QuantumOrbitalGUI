@@ -36,7 +36,7 @@ def test_beam_splitter_is_unitary_across_reflectivities():
     identity = np.eye(2)
     for reflectivity in (0.0, 0.15, 0.5, 0.87, 1.0):
         matrix = beam_splitter_matrix(reflectivity)
-        np.testing.assert_allclose(matrix.conj().T @ matrix, identity, atol=1e-12)
+        np.testing.assert_allclose(matrix.conj().T @ matrix, identity, atol=1e-12, rtol=0)
 
 
 def test_measured_wave_packets_produce_pairwise_gram_distinguishability_channel():
@@ -48,7 +48,7 @@ def test_measured_wave_packets_produce_pairwise_gram_distinguishability_channel(
         )
     )
     gram = normalized_mode_gram_matrix(coordinate, modes)
-    np.testing.assert_allclose(gram, np.eye(2), atol=1e-12)
+    np.testing.assert_allclose(gram, np.eye(2), atol=1e-12, rtol=0)
 
     r = 0.35
     local = 0.5 * np.cosh(2.0 * r) * np.eye(2)
@@ -86,7 +86,7 @@ def test_external_validation_status_does_not_overclaim_proxy_fields():
 def test_addressable_mesh_preserves_unitarity_and_reports_control_constraints():
     for theta, phase in ((0.0, 0.0), (0.37, -0.8), (np.pi / 4.0, 1.2)):
         cell = mzi_cell_matrix(theta, phase)
-        np.testing.assert_allclose(cell.conj().T @ cell, np.eye(2), atol=1e-12)
+        np.testing.assert_allclose(cell.conj().T @ cell, np.eye(2), atol=1e-12, rtol=0)
 
     independent = addressable_mesh_report(
         create_addressable_mesh_program(5, addressing="independent", phase_scale=0.7)
@@ -221,7 +221,7 @@ def test_global_phase_unitary_residual_and_geometry_fit_recover_target():
 
     soft = 0.82 * target + 0.03 * np.ones((2, 2), dtype=np.complex128)
     projected = nearest_unitary(soft)
-    np.testing.assert_allclose(projected.conj().T @ projected, np.eye(2), atol=1e-12)
+    np.testing.assert_allclose(projected.conj().T @ projected, np.eye(2), atol=1e-12, rtol=0)
 
     current = beam_splitter_matrix(0.12)
 
@@ -320,7 +320,7 @@ def test_qd_array_mzi_conserves_collected_power_and_returns_fringe():
     np.testing.assert_allclose(
         result.transfer_matrix.conj().T @ result.transfer_matrix,
         np.eye(5),
-        atol=1e-12,
+        atol=1e-12, rtol=0,
     )
     physical = result.integrated_directional_mesh_report
     assert physical["genuine_n_rail"] is True
@@ -692,7 +692,7 @@ def test_directional_coupler_reflectivity_comes_from_coupling_length():
     length = 1.35
     matrix = directional_coupler_matrix(coupling, length)
 
-    np.testing.assert_allclose(matrix.conj().T @ matrix, np.eye(2), atol=1e-12)
+    np.testing.assert_allclose(matrix.conj().T @ matrix, np.eye(2), atol=1e-12, rtol=0)
     assert abs(abs(matrix[1, 0]) ** 2 - np.sin(coupling * length) ** 2) < 1e-12
 
 
@@ -1350,7 +1350,7 @@ def test_multimode_mesh_auto_depth_allows_edge_to_edge_transfer():
     np.testing.assert_allclose(
         auto_depth.transfer_matrix.conj().T @ auto_depth.transfer_matrix,
         np.eye(8),
-        atol=1e-12,
+        atol=1e-12, rtol=0,
     )
 
 
