@@ -854,11 +854,11 @@ def test_amplitude_squeezed_array_uses_multimode_covariance():
         @ np.diag(np.tanh(squeeze_profile))
         @ result.transfer_matrix.T
     )
-    np.testing.assert_allclose(result.gbs_adjacency_matrix, expected_adjacency, atol=1e-12)
+    np.testing.assert_allclose(result.gbs_adjacency_matrix, expected_adjacency, atol=1e-12, rtol=0)
     np.testing.assert_allclose(
         result.gbs_adjacency_matrix,
         result.gbs_adjacency_matrix.T,
-        atol=1e-12,
+        atol=1e-12, rtol=0,
     )
 
 
